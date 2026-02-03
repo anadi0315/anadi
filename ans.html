@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 0.8; }
+      to { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 45px 35px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 430px;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { color: #ff4d6d; margin-bottom: 10px; }
+    h2 { color: #444; margin-bottom: 20px; }
+    p { color: #555; line-height: 1.6; font-size: 1.05em; }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      margin-top: 20px;
+    }
+    button:hover { transform: scale(1.05); }
+
+    .yes-btn { background-color: #38b000; color: white; margin-right: 10px; }
+    .no-btn { background-color: #ff595e; color: white; position: absolute; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Photo zoom animation */
+    @keyframes zoomIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Will you be mine -->
+  <div class="container page active" id="page1">
+    <h1>Will you be mine? 💕</h1>
+    <button class="yes-btn" onclick="goToPage2()">Yes 😍</button>
+    <button class="no-btn" id="noBtn">No 🙈</button>
+  </div>
+
+  <!-- PAGE 2: Happy Valentine -->
+  <div class="container page" id="page2">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>I LOVEEEEE YOUUUUUUU MYYYYYY JAAN  💖<br>
+      I WANT TO LIVE WITH YOU BACHA 💖<br>
+          SORRY FOR MY MISTAKES 💖<br></p>
+    <button class="yes-btn" onclick="goToPage3()">Next 💝</button>
+  </div>
+
+  <!-- PAGE 3: Love Letter -->
+  <div class="container page" id="page3">
+    <h1>Happy Valentine 💝</h1>
+    <h2></h2>
+    <p>
+      Dear Janvi,<br><br>
+      Happy Valentine’s Day, my love.
+      Every day with you feels like a gift I never knew I needed. You’ve changed the way I see love, happiness, and even myself. In your smile I find comfort, in your voice I find peace, and in your heart I’ve found my home.<br><br>
+      Thank you for loving me the way you do—for your patience, your warmth, your laughter, and the way you make even ordinary moments feel special. I’m endlessly grateful for you.<br><br>
+      I promise to choose you, support you, and love you with everything I have, today and always. You are my favorite person, my safe place, and my forever.<br><br>
+      I love you more than words can say ❤️<br><br>
+      Happy Valentine’s Day
+    </p>
+    <h2>— ANADI 🌹</h2>
+    <button class="yes-btn" onclick="goToPage4()">See Photo 💖</button>
+  </div>
+
+  <!-- PAGE 4: Photo -->
+  <div class="container page" id="page4">
+    <h1>For You ❤️</h1>
+    <img src="pic.jpeg" 
+         alt="Valentine Photo" 
+         style="
+          width: 100%;
+          border-radius: 25px;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+          transform: scale(0.95);
+          animation: zoomIn 1s forwards;
+         ">
+    <p>Every moment with you is a treasure 💖</p>
+  </div>
+
+  <script>
+    /* Page Navigation */
+    function pageSwitch(from, to) {
+      document.getElementById(from).classList.remove("active");
+      document.getElementById(to).classList.add("active");
+    }
+
+    function goToPage2() { pageSwitch("page1", "page2"); }
+    function goToPage3() { pageSwitch("page2", "page3"); }
+    function goToPage4() { pageSwitch("page3", "page4"); }
+
+    /* No button runs away (desktop + mobile) */
+    const noBtn = document.getElementById("noBtn");
+    function moveNoButton() {
+      const container = document.getElementById("page1");
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    /* Floating Hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
